@@ -1,0 +1,56 @@
+[
+  {
+    "id": "todos",
+    "name": "Todos",
+    "icon": "apps",
+    "order": 0
+  },
+  {
+    "id": "desaparecidos",
+    "name": "Desaparecidos",
+    "icon": "person_search",
+    "order": 1
+  },
+  {
+    "id": "encontrados",
+    "name": "Encontrados",
+    "icon": "person_check",
+    "order": 2
+  },
+  {
+    "id": "hospitales",
+    "name": "Hospitales",
+    "icon": "local_hospital",
+    "order": 3
+  },
+  {
+    "id": "centros-de-acopio",
+    "name": "Centros de Acopio",
+    "icon": "warehouse",
+    "order": 4
+  },
+  {
+    "id": "donaciones",
+    "name": "Donaciones",
+    "icon": "volunteer_activism",
+    "order": 5
+  },
+  {
+    "id": "mapas",
+    "name": "Mapas",
+    "icon": "map",
+    "order": 6
+  },
+  {
+    "id": "refugios",
+    "name": "Refugios",
+    "icon": "night_shelter",
+    "order": 7
+  },
+  {
+    "id": "coordinacion",
+    "name": "Coordinación",
+    "icon": "groups",
+    "order": 8
+  }
+]

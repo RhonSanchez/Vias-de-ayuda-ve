@@ -1,0 +1,23 @@
+---
+export interface Props {
+  name: string;
+  class?: string;
+  filled?: boolean;
+}
+
+const { name, class: className = '', filled = false } = Astro.props;
+---
+
+<span
+  class:list={['material-symbols-outlined', className]}
+  aria-hidden="true"
+  style={{ fontVariationSettings: filled ? "'FILL' 1" : "'FILL' 0" }}
+>
+  {name}
+</span>
+
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+</style>

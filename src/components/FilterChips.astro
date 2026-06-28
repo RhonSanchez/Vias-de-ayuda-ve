@@ -1,0 +1,29 @@
+---
+import categories from '@data/categories.json';
+
+export interface Props {
+  id?: string;
+}
+
+const { id = 'filterContainer' } = Astro.props;
+
+const sortedCategories = categories.sort((a, b) => a.order - b.order);
+---
+
+<div class="flex flex-wrap gap-2" id={id} role="group" aria-label="Filtrar por categoría">
+  {
+    sortedCategories.map((category, index) => (
+      <button
+        type="button"
+        class:list={[
+          'filter-chip',
+          index === 0 ? 'filter-chip-active' : '',
+        ]}
+        data-filter={category.name}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+      >
+        {category.name}
+      </button>
+    ))
+  }
+</div>

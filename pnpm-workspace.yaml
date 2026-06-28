@@ -1,0 +1,6 @@
+# Configuración de pnpm para el proyecto.
+# Permite ejecutar los scripts de build nativo de esbuild y sharp,
+# necesarios para que Astro funcione correctamente.
+allowBuilds:
+  esbuild: true
+  sharp: true

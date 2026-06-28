@@ -1,0 +1,56 @@
+---
+import Icon from '@components/Icon.astro';
+import categories from '@data/categories.json';
+
+export interface Props {
+  category: string;
+  name: string;
+  url: string;
+  screenshot?: string;
+}
+
+const { category, name, url, screenshot } = Astro.props;
+
+const normalizedCategory = category.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+const categoryData = categories.find(
+  (cat) => cat.id === normalizedCategory || cat.name.toLowerCase() === category.toLowerCase()
+);
+const iconName = categoryData?.icon || 'language';
+const domain = url.replace(/^https?:\/\//, '').split('/')[0];
+const initials = name
+  .split(' ')
+  .slice(0, 2)
+  .map((word) => word[0])
+  .join('')
+  .toUpperCase();
+---
+
+{
+  screenshot ? (
+    <div class="w-full h-40 bg-surface-container border-b border-outline-variant overflow-hidden">
+      <img
+        src={screenshot}
+        alt={`Captura de pantalla de ${name}`}
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover object-top"
+        onerror="this.parentElement.nextElementSibling.style.display='flex'; this.parentElement.style.display='none';"
+      />
+    </div>
+  ) : (
+    <div class="w-full h-40 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center gap-2 overflow-hidden">
+      <Icon name={iconName} class="text-primary/60 text-5xl" filled />
+      <span class="font-label-sm text-label-sm text-on-surface-variant text-center px-4 line-clamp-1">
+        {domain}
+      </span>
+    </div>
+  )
+}
+
+<noscript>
+  <div
+    class="w-full h-40 bg-surface-container border-b border-outline-variant flex items-center justify-center"
+  >
+    <span class="font-headline text-headline-md text-primary/40">{initials}</span>
+  </div>
+</noscript>

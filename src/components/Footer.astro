@@ -1,0 +1,76 @@
+---
+import Icon from '@components/Icon.astro';
+
+const siteName = 'Vías de Ayuda VE';
+const currentYear = new Date().getFullYear();
+
+const footerLinks = [
+  {
+    title: 'Categorías',
+    links: [
+      { label: 'Desaparecidos', href: '#directorio' },
+      { label: 'Centros de Acopio', href: '#directorio' },
+      { label: 'Donaciones', href: '#directorio' },
+      { label: 'Hospitales', href: '#directorio' },
+    ],
+  },
+  {
+    title: 'Información',
+    links: [
+      { label: 'Sobre este directorio', href: '#' },
+      { label: 'Cómo agregar un recurso', href: '#' },
+      { label: 'Reportar enlace roto', href: '#' },
+    ],
+  },
+];
+---
+
+<footer class="w-full py-stack-lg bg-surface-container-highest border-t border-outline-variant mt-stack-lg">
+  <div class="container-main grid grid-cols-1 md:grid-cols-3 gap-gutter">
+    <div class="md:col-span-1">
+      <div class="flex items-center gap-2 mb-4">
+        <Icon name="volunteer_activism" class="text-primary text-2xl" filled />
+        <span class="font-headline text-headline-md text-on-surface">{siteName}</span>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+        Directorio centralizado de recursos de ayuda para el terremoto de Venezuela del 24 de junio
+        de 2026. Información verificada y organizada para quienes necesitan ayuda o desean ayudar.
+      </p>
+    </div>
+
+    {
+      footerLinks.map((group) => (
+        <div>
+          <h4 class="font-label-md text-label-md text-primary mb-4">{group.title}</h4>
+          <ul class="space-y-2">
+            {group.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors underline underline-offset-2"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="container-main mt-stack-lg pt-stack-md border-t border-outline-variant">
+    <div class="bg-surface-container p-4 rounded-lg border border-outline-variant mb-stack-md">
+      <p class="font-body-md text-body-md text-on-surface-variant text-center">
+        <strong class="text-on-surface">Aviso legal:</strong> este es un directorio sin fines de
+        lucro. Los enlaces, nombres y capturas de pantalla pertenecen a sus respectivos dueños. No
+        garantizamos la disponibilidad o exactitud de los sitios de terceros.
+      </p>
+    </div>
+
+    <p class="font-label-sm text-label-sm text-on-surface-variant text-center">
+      © {currentYear} {siteName}. Datos compilados de fuentes ciudadanas, ONG e instituciones
+      oficiales.
+    </p>
+  </div>
+</footer>

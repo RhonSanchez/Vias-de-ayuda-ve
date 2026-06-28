@@ -1,0 +1,131 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import Hero from '@components/Hero.astro';
+import SearchBar from '@components/SearchBar.astro';
+import FilterChips from '@components/FilterChips.astro';
+import ResourceGrid from '@components/ResourceGrid.astro';
+import ResourceList from '@components/ResourceList.astro';
+import resourcesData from '@data/resources.json';
+
+const activeResources = resourcesData.filter((resource) => resource.active);
+---
+
+<Layout>
+  <Header />
+
+  <main class="flex-grow w-full" id="buscar">
+    <div class="container-main py-stack-lg">
+      <Hero />
+
+      <section class="mb-stack-lg" aria-label="Buscar y filtrar recursos">
+        <SearchBar />
+        <div class="mt-4">
+          <FilterChips />
+        </div>
+      </section>
+
+      <section id="directorio" class="mb-stack-lg" aria-label="Directorio de recursos">
+        <ResourceGrid resources={activeResources} />
+      </section>
+
+      <ResourceList resources={activeResources} />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  // Client-side search and filter logic
+  (function initDirectoryFilters() {
+    const searchInput = document.getElementById('searchInput') as HTMLInputElement | null;
+    const filterContainer = document.getElementById('filterContainer');
+    const resourceGrid = document.getElementById('resourceGrid');
+    const noResults = document.getElementById('noResults');
+    const textList = document.getElementById('textList');
+
+    if (!searchInput || !filterContainer || !resourceGrid) return;
+
+    const cards = Array.from(resourceGrid.querySelectorAll<HTMLElement>('.resource-card'));
+    const filterButtons = Array.from(filterContainer.querySelectorAll<HTMLButtonElement>('.filter-chip'));
+    const listGroups = textList
+      ? Array.from(textList.querySelectorAll<HTMLElement>('.resource-list-group'))
+      : [];
+
+    let activeFilter = 'Todos';
+
+    function normalizeText(text: string): string {
+      return text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function updateActiveButton(selectedButton: HTMLButtonElement) {
+      filterButtons.forEach((button) => {
+        button.classList.remove('filter-chip-active');
+        button.setAttribute('aria-pressed', 'false');
+      });
+      selectedButton.classList.add('filter-chip-active');
+      selectedButton.setAttribute('aria-pressed', 'true');
+    }
+
+    function filterResources() {
+      const searchTerm = normalizeText(searchInput.value);
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const name = normalizeText(card.dataset.name || '');
+        const description = normalizeText(card.dataset.description || '');
+        const category = normalizeText(card.dataset.category || '');
+
+        const matchesSearch =
+          searchTerm === '' ||
+          name.includes(searchTerm) ||
+          description.includes(searchTerm) ||
+          category.includes(searchTerm);
+
+        const matchesCategory =
+          activeFilter === 'Todos' || card.dataset.category === activeFilter;
+
+        const isVisible = matchesSearch && matchesCategory;
+        card.classList.toggle('hidden', !isVisible);
+
+        if (isVisible) visibleCount++;
+      });
+
+      // Filter text list groups
+      listGroups.forEach((group) => {
+        const category = group.dataset.category || '';
+        const groupVisible = activeFilter === 'Todos' || category === activeFilter;
+        group.classList.toggle('hidden', !groupVisible);
+      });
+
+      // Toggle no results message
+      if (noResults) {
+        noResults.classList.toggle('hidden', visibleCount > 0);
+      }
+
+      // Update grid aria-live message for screen readers
+      resourceGrid.setAttribute('aria-busy', 'false');
+    }
+
+    searchInput.addEventListener('input', () => {
+      resourceGrid.setAttribute('aria-busy', 'true');
+      filterResources();
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter || 'Todos';
+        updateActiveButton(button);
+        filterResources();
+      });
+    });
+
+    // Initial state
+    filterResources();
+  })();
+</script>

@@ -1,0 +1,26 @@
+---
+import ResourceCard from '@components/ResourceCard.astro';
+import type { Resource } from '@/types';
+
+export interface Props {
+  resources: Resource[];
+  id?: string;
+}
+
+const { resources, id = 'resourceGrid' } = Astro.props;
+---
+
+<div
+  id={id}
+  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter"
+  role="region"
+  aria-label="Recursos filtrados"
+>
+  {resources.map((resource) => <ResourceCard resource={resource} />)}
+</div>
+
+<div id="noResults" class="hidden py-stack-lg text-center">
+  <p class="font-body-lg text-on-surface-variant">
+    No se encontraron recursos que coincidan con tu búsqueda.
+  </p>
+</div>

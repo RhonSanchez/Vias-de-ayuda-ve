@@ -1,0 +1,54 @@
+---
+import TrustBadge from '@components/TrustBadge.astro';
+import CategoryBadge from '@components/CategoryBadge.astro';
+import SiteThumbnail from '@components/SiteThumbnail.astro';
+import Icon from '@components/Icon.astro';
+import type { Resource } from '@/types';
+
+export interface Props {
+  resource: Resource;
+}
+
+const { resource } = Astro.props;
+---
+
+<article
+  class="resource-card bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+  data-category={resource.category}
+  data-name={resource.name.toLowerCase()}
+  data-description={resource.description.toLowerCase()}
+>
+  <SiteThumbnail
+    category={resource.category}
+    name={resource.name}
+    url={resource.url}
+    screenshot={resource.screenshot}
+  />
+
+  <div class="p-5 flex-grow flex flex-col">
+    <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+      <CategoryBadge category={resource.category} />
+      <TrustBadge trust={resource.trust} />
+    </div>
+
+    <h3 class="font-headline text-[18px] leading-tight text-on-surface mb-2">
+      {resource.name}
+    </h3>
+
+    <p class="font-body-md text-on-surface-variant text-sm mb-4 line-clamp-3 flex-grow">
+      {resource.description}
+    </p>
+
+    <div class="mt-auto pt-2">
+      <a
+        href={resource.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 text-primary font-label-md text-label-md hover:underline focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded"
+      >
+        Visitar Sitio
+        <Icon name="open_in_new" class="text-lg" />
+      </a>
+    </div>
+  </div>
+</article>

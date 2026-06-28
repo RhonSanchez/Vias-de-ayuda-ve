@@ -1,0 +1,50 @@
+---
+import Icon from '@components/Icon.astro';
+
+const siteName = 'Vías de Ayuda VE';
+const navItems = [
+  { label: 'Directorio', href: '#directorio', active: true },
+  { label: 'Índice Completo', href: '#indice-completo', active: false },
+];
+---
+
+<header
+  class="sticky top-0 z-50 w-full bg-surface/95 backdrop-blur-sm border-b border-outline-variant shadow-sm"
+>
+  <div class="container-main flex justify-between items-center py-stack-sm">
+    <a href="/" class="flex items-center gap-2 group">
+      <Icon name="volunteer_activism" class="text-primary text-2xl" filled />
+      <span class="text-headline-md-mobile md:text-headline-md font-headline text-primary">
+        {siteName}
+      </span>
+    </a>
+
+    <nav class="hidden md:flex gap-gutter" aria-label="Navegación principal">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'font-label-md text-label-md pb-1 border-b-2 transition-colors hover:text-primary',
+              item.active
+                ? 'text-primary border-primary font-bold'
+                : 'text-secondary border-transparent',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-stack-md">
+      <a
+        href="#buscar"
+        class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container transition-colors"
+        aria-label="Buscar recursos"
+      >
+        <Icon name="search" class="text-secondary hover:text-primary" />
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,27 @@
+---
+import Icon from '@components/Icon.astro';
+
+export interface Props {
+  id?: string;
+  placeholder?: string;
+}
+
+const {
+  id = 'searchInput',
+  placeholder = 'Buscar por nombre, categoría o descripción...',
+} = Astro.props;
+---
+
+<div class="bg-surface p-6 rounded-xl border border-outline-variant shadow-sm">
+  <div class="relative flex items-center">
+    <Icon name="search" class="absolute left-4 text-outline text-2xl" />
+    <input
+      type="text"
+      id={id}
+      class="w-full h-14 pl-12 pr-4 bg-white border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-on-surface"
+      placeholder={placeholder}
+      aria-label={placeholder}
+      autocomplete="off"
+    />
+  </div>
+</div>

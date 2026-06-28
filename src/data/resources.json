@@ -1,0 +1,261 @@
+[
+  {
+    "id": 1,
+    "name": "Desaparecidos Terremoto Venezuela",
+    "url": "https://desaparecidosterremotovenezuela.com",
+    "category": "Desaparecidos",
+    "description": "Registro ciudadano de personas desaparecidas (~64,000 reportes). Actualización automática.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/1.webp"
+  },
+  {
+    "id": 2,
+    "name": "Venezuela Te Busca",
+    "url": "https://venezuelatebusca.com",
+    "category": "Desaparecidos",
+    "description": "Registro ciudadano de desaparecidos y encontrados.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/2.webp"
+  },
+  {
+    "id": 3,
+    "name": "Venezuela Reporta",
+    "url": "https://venezuelareporta.org",
+    "category": "Desaparecidos",
+    "description": "Base de datos crowdsourced con API pública de personas.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/3.webp"
+  },
+  {
+    "id": 4,
+    "name": "Hazlo Hoy - Portal Terremoto",
+    "url": "https://terremoto.hazlohoy.org",
+    "category": "Desaparecidos",
+    "description": "Portal de coordinación con contadores de desaparecidos y encontrados.",
+    "trust": "ONG",
+    "active": true,
+    "screenshot": "/screenshots/4.webp"
+  },
+  {
+    "id": 5,
+    "name": "Encuentra Venezuela",
+    "url": "https://encuentravenezuela.com",
+    "category": "Desaparecidos",
+    "description": "Plataforma de búsqueda de personas.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/5.webp"
+  },
+  {
+    "id": 6,
+    "name": "Red Solidaria Venezuela",
+    "url": "https://www.redsolidariavenezuela.com",
+    "category": "Desaparecidos",
+    "description": "Búsqueda de pacientes en hospitales.",
+    "trust": "ONG",
+    "active": true,
+    "screenshot": "/screenshots/6.webp"
+  },
+  {
+    "id": 7,
+    "name": "Localiza Pacientes",
+    "url": "https://localizapacientes.com",
+    "category": "Desaparecidos",
+    "description": "Registro oficial de pacientes hospitalizados.",
+    "trust": "Oficial",
+    "active": true
+  },
+  {
+    "id": 8,
+    "name": "Localizados Venezuela",
+    "url": "https://localizadosvenezuela.com",
+    "category": "Encontrados",
+    "description": "Lista colaborativa de personas localizadas, con API pública.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/8.webp"
+  },
+  {
+    "id": 9,
+    "name": "Reencuentro Help",
+    "url": "https://reencuentro.help",
+    "category": "Encontrados",
+    "description": "Asistente de búsqueda con IA que cruza datos de varias fuentes.",
+    "trust": "Internacional",
+    "active": true,
+    "screenshot": "/screenshots/9.webp"
+  },
+  {
+    "id": 10,
+    "name": "Tu Ayuda VE",
+    "url": "https://tuayudave.com",
+    "category": "Hospitales",
+    "description": "Lista voluntaria de pacientes en hospitales públicos.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/10.webp"
+  },
+  {
+    "id": 11,
+    "name": "SOS Logística VE",
+    "url": "https://soslogisticave.netlify.app",
+    "category": "Centros de Acopio",
+    "description": "Plataforma de gestión logística para ayuda humanitaria.",
+    "trust": "ONG",
+    "active": true,
+    "screenshot": "/screenshots/11.webp"
+  },
+  {
+    "id": 12,
+    "name": "Centros Acopio VZLA",
+    "url": "https://centrosacopiovzla.org",
+    "category": "Centros de Acopio",
+    "description": "Directorio de centros de acopio activos.",
+    "trust": "ONG",
+    "active": true,
+    "screenshot": "/screenshots/12.webp"
+  },
+  {
+    "id": 13,
+    "name": "Sismos VE",
+    "url": "https://sismosve.rafnixg.dev",
+    "category": "Mapas",
+    "description": "Visualización de actividad sísmica y reportes de daños.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/13.webp"
+  },
+  {
+    "id": 14,
+    "name": "SismoVE Vercel",
+    "url": "https://sismove.vercel.app",
+    "category": "Mapas",
+    "description": "Plataforma de mapeo de zonas afectadas.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/14.webp"
+  },
+  {
+    "id": 15,
+    "name": "SOS en Venezuela",
+    "url": "https://sosenvenezuela.com/sos/",
+    "category": "Mapas",
+    "description": "Mapa de SOS y necesidades urgentes.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/15.webp"
+  },
+  {
+    "id": 16,
+    "name": "EC Startup Ven",
+    "url": "https://ec.startupven.com",
+    "category": "Donaciones",
+    "description": "Iniciativa de startups para recaudación de fondos.",
+    "trust": "ONG",
+    "active": true,
+    "screenshot": "/screenshots/16.webp"
+  },
+  {
+    "id": 17,
+    "name": "Juntos VNZL",
+    "url": "https://juntosvnzl.com",
+    "category": "Donaciones",
+    "description": "Plataforma unificada para donaciones internacionales.",
+    "trust": "Internacional",
+    "active": true,
+    "screenshot": "/screenshots/17.webp"
+  },
+  {
+    "id": 18,
+    "name": "Build4Venezuela",
+    "url": "https://build4venezuela.com/es",
+    "category": "Donaciones",
+    "description": "Proyectos de reconstrucción y apoyo directo.",
+    "trust": "ONG",
+    "active": true,
+    "screenshot": "/screenshots/18.webp"
+  },
+  {
+    "id": 19,
+    "name": "Ayuda para Venezuela",
+    "url": "https://ayudaparavenezuela.com",
+    "category": "Donaciones",
+    "description": "Portal de recaudación de fondos para víctimas.",
+    "trust": "ONG",
+    "active": true,
+    "screenshot": "/screenshots/19.webp"
+  },
+  {
+    "id": 20,
+    "name": "VeneConnect Apoyo",
+    "url": "https://veneconnect.com/apoyo-terremoto",
+    "category": "Donaciones",
+    "description": "Red de apoyo para la emergencia sísmica.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/20.webp"
+  },
+  {
+    "id": 21,
+    "name": "Red Ayuda Venezuela",
+    "url": "https://redayudavenezuela.com",
+    "category": "Coordinación",
+    "description": "Red de voluntarios para respuesta inmediata.",
+    "trust": "ONG",
+    "active": true,
+    "screenshot": "/screenshots/21.webp"
+  },
+  {
+    "id": 22,
+    "name": "Rescate VE (Org)",
+    "url": "https://rescateve.org",
+    "category": "Coordinación",
+    "description": "Organización de rescate y primeros auxilios.",
+    "trust": "ONG",
+    "active": true,
+    "screenshot": "/screenshots/22.webp"
+  },
+  {
+    "id": 23,
+    "name": "Rescate VE (Com)",
+    "url": "https://rescateve.com",
+    "category": "Coordinación",
+    "description": "Plataforma de coordinación de rescatistas.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/23.webp"
+  },
+  {
+    "id": 24,
+    "name": "Rescate-VE Vercel",
+    "url": "https://rescate-ve.vercel.app",
+    "category": "Coordinación",
+    "description": "Herramienta digital para brigadas de rescate.",
+    "trust": "Ciudadana",
+    "active": true,
+    "screenshot": "/screenshots/24.webp"
+  },
+  {
+    "id": 25,
+    "name": "Rescata Venezuela",
+    "url": "https://www.rescatavenezuela.com",
+    "category": "Coordinación",
+    "description": "Iniciativa nacional de voluntariado.",
+    "trust": "ONG",
+    "active": true,
+    "screenshot": "/screenshots/25.webp"
+  },
+  {
+    "id": 26,
+    "name": "Refugios Venezuela",
+    "url": "https://refugiosvenezuela.com",
+    "category": "Refugios",
+    "description": "Registro de refugios y albergues disponibles.",
+    "trust": "Oficial",
+    "active": true,
+    "screenshot": "/screenshots/26.webp"
+  }
+]

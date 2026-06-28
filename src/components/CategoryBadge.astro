@@ -1,0 +1,11 @@
+---
+export interface Props {
+  category: string;
+}
+
+const { category } = Astro.props;
+---
+
+<span class="px-2 py-1 bg-primary-container/10 text-primary font-label-sm text-label-sm rounded">
+  {category}
+</span>

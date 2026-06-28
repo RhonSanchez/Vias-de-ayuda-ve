@@ -1,0 +1,19 @@
+---
+import trustLevels from '@data/trust-levels.json';
+
+export interface Props {
+  trust: string;
+}
+
+const { trust } = Astro.props;
+
+const normalizedTrust = trust.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const trustLevel = trustLevels.find((level) => level.id === normalizedTrust) || trustLevels.find((level) => level.id === 'ciudadana')!;
+---
+
+<span
+  class:list={['px-2 py-1 rounded font-label-sm text-label-sm', trustLevel.class]}
+  title={trustLevel.description}
+>
+  {trustLevel.name}
+</span>

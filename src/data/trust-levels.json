@@ -1,0 +1,26 @@
+[
+  {
+    "id": "oficial",
+    "name": "Oficial",
+    "description": "Datos provenientes de fuentes gubernamentales o instituciones oficiales.",
+    "class": "trust-badge-oficial"
+  },
+  {
+    "id": "ong",
+    "name": "ONG",
+    "description": "Recursos gestionados por organizaciones no gubernamentales o religiosas.",
+    "class": "trust-badge-ong"
+  },
+  {
+    "id": "ciudadana",
+    "name": "Ciudadana",
+    "description": "Iniciativas ciudadanas o crowdsourcing sin verificación institucional formal.",
+    "class": "trust-badge-ciudadana"
+  },
+  {
+    "id": "internacional",
+    "name": "Internacional",
+    "description": "Organizaciones internacionales o plataformas con alcance global.",
+    "class": "trust-badge-internacional"
+  }
+]

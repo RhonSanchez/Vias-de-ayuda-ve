@@ -1,0 +1,61 @@
+---
+import Icon from '@components/Icon.astro';
+import type { Resource } from '@/types';
+
+export interface Props {
+  resources: Resource[];
+  id?: string;
+}
+
+const { resources, id = 'indice-completo' } = Astro.props;
+
+const groupedResources = resources.reduce<Record<string, Resource[]>>((acc, resource) => {
+  if (!acc[resource.category]) {
+    acc[resource.category] = [];
+  }
+  acc[resource.category].push(resource);
+  return acc;
+}, {});
+
+const sortedCategories = Object.keys(groupedResources).sort();
+---
+
+<section
+  id={id}
+  class="bg-surface-container-low p-6 md:p-8 rounded-xl border border-outline-variant"
+  aria-labelledby="resource-index-heading"
+>
+  <h2 id="resource-index-heading" class="font-headline text-headline-md text-primary mb-6">
+    Índice Completo de Recursos
+  </h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {
+      sortedCategories.map((category) => (
+        <div class="resource-list-group" data-category={category}>
+          <h3 class="font-label-md text-label-md text-primary-container border-b border-primary-container/20 pb-2 mb-3">
+            {category}
+          </h3>
+          <ul class="space-y-2">
+            {groupedResources[category].map((resource) => (
+              <li>
+                <a
+                  href={resource.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-body-md text-body-md text-on-surface hover:text-primary-container transition-colors inline-flex items-start gap-2 group"
+                >
+                  <Icon
+                    name="link"
+                    class="text-on-surface-variant group-hover:text-primary-container mt-1 text-base"
+                  />
+                  <span>{resource.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
